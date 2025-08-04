@@ -63,9 +63,9 @@ func getItems(w http.ResponseWriter, r *http.Request) {
 
     var items []Item
     for cursor.Next(context.Background()) {
-        var item Item
-        cursor.Decode(&item)
-        items = append(items, item)
+        var itemss Item
+        cursor.Decode(&itemss)
+        items = append(items, itemss)
     }
     json.NewEncoder(w).Encode(items)
 }
